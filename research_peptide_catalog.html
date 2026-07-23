@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Peptide Catalog</title>
+<style>
+:root{
+  --bg:#07111f;
+  --bg2:#0d1b2a;
+  --card:#102338;
+  --text:#eef4ff;
+  --muted:#9bb0c8;
+  --accent:#33b5ff;
+  --border:#1d3a57;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#091827 60%,#06101d);
+  color:var(--text);
+}
+header{
+  position:sticky;top:0;z-index:10;
+  backdrop-filter: blur(12px);
+  background:rgba(7,17,31,.88);
+  border-bottom:1px solid var(--border);
+}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+.hero{padding:42px 0 28px}
+h1{font-size:42px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:18px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:18px}
+.search{
+  flex:1;min-width:260px;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--border);background:#0b1828;color:var(--text)
+}
+.chip{
+  padding:10px 14px;border-radius:999px;border:1px solid var(--border);
+  background:#0b1828;color:var(--text);cursor:pointer
+}
+.chip.active{background:var(--accent);color:#00131f;border-color:transparent;font-weight:700}
+.section{padding:30px 0}
+.section h2{margin:0 0 16px;font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{
+  background:linear-gradient(180deg,var(--card),#0d2033);
+  border:1px solid var(--border);border-radius:22px;padding:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,.28)
+}
+.row{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.name{font-size:22px;font-weight:800}
+.price{
+  background:rgba(51,181,255,.16);color:#7fd4ff;
+  padding:8px 12px;border-radius:12px;font-weight:800
+}
+.size{color:#c9d9ea;margin-top:4px;font-weight:600}
+.badge{
+  display:inline-block;margin:12px 0;padding:6px 10px;border-radius:999px;
+  background:rgba(51,181,255,.14);color:#8bd9ff;font-size:12px;font-weight:700
+}
+ul{margin:10px 0 0;padding-left:18px}
+li{margin:6px 0;color:#dbe9f7}
+footer{padding:40px 0;color:var(--muted);text-align:center}
+.notice{
+  margin-top:22px;padding:16px;border-radius:16px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border)
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Research Peptide Catalog</h1>
+      <div class="sub">Updated July 23, 2026 • Professional searchable product catalog</div>
+    </div>
+    <div class="controls">
+      <input id="search" class="search" placeholder="Search products, benefits, or categories…">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="energy">Energy</button>
+      <button class="chip" data-filter="weight">Weight Loss</button>
+      <button class="chip" data-filter="repair">Repair</button>
+      <button class="chip" data-filter="brain">Brain</button>
+      <button class="chip" data-filter="hormone">Hormone</button>
+      <button class="chip" data-filter="immune">Immune</button>
+      <button class="chip" data-filter="vitamin">Vitamins</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="section" data-cat="energy">
+  <h2>⚡ Cellular Energy & Repair</h2>
+  <div class="grid">
+    <article class="card" data-search="ss-31 mitochondria atp oxidative stress organ recovery">
+      <div class="row"><div><div class="name">SS-31</div><div class="size">50 mg</div></div><div class="price">$160</div></div>
+      <span class="badge">Cellular Energy</span>
+      <ul><li>Stabilizes mitochondrial membranes</li><li>Reduces oxidative stress</li><li>Boosts ATP production</li><li>Enhances cellular recovery</li></ul>
+    </article>
+
+    <article class="card" data-search="mots-c insulin exercise lipid weight mitochondrial">
+      <div class="row"><div><div class="name">MOTS-c</div><div class="size">40 mg</div></div><div class="price">$110</div></div>
+      <span class="badge">Metabolic Support</span>
+      <ul><li>Improves insulin sensitivity</li><li>Enhances exercise capacity</li><li>Supports weight management</li></ul>
+    </article>
+
+    <article class="card" data-search="epithalon telomeres circadian antioxidant endocrine aging">
+      <div class="row"><div><div class="name">Epithalon</div><div class="size">50 mg</div></div><div class="price">$70</div></div>
+      <span class="badge">Longevity</span>
+      <ul><li>Supports circadian rhythm</li><li>Boosts antioxidant defense</li><li>Balances endocrine function</li></ul>
+    </article>
+
+    <article class="card" data-search="nad+ dna cognition metabolic longevity energy">
+      <div class="row"><div><div class="name">NAD+</div><div class="size">1000 mg</div></div><div class="price">$80</div></div>
+      <span class="badge">Cellular Energy</span>
+      <ul><li>Powers energy production</li><li>Supports DNA repair</li><li>Enhances cognitive function</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" data-cat="weight">
+  <h2>🔥 Weight Loss</h2>
+  <div class="grid">
+    <article class="card" data-search="retatrutide weight loss liver fat appetite energy">
+      <div class="row"><div><div class="name">Retatrutide</div><div class="size">60 mg</div></div><div class="price">$150</div></div>
+      <span class="badge">Advanced Weight Loss</span>
+      <ul><li>Supports significant weight reduction</li><li>May reduce liver fat</li><li>Increases energy expenditure</li></ul>
+    </article>
+
+    <article class="card" data-search="tirzepatide blood sugar appetite cardiovascular insulin">
+      <div class="row"><div><div class="name">Tirzepatide</div><div class="size">40 mg / 60 mg</div></div><div class="price">$100 / $145</div></div>
+      <span class="badge">GLP-1 / GIP</span>
+      <ul><li>Supports weight loss</li><li>Helps appetite control</li><li>Supports insulin sensitivity</li></ul>
+    </article>
+
+    <article class="card" data-search="cagrilintide cravings satiety gastric glycemic visceral">
+      <div class="row"><div><div class="name">Cagrilintide</div><div class="size">5 mg</div></div><div class="price">$50</div></div>
+      <span class="badge">Appetite Support</span>
+      <ul><li>Reduces appetite and cravings</li><li>Promotes early satiety</li><li>Supports glycemic control</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" data-cat="repair">
+  <h2>🩹 Cosmetic & Tissue Repair</h2>
+  <div class="grid">
+    <article class="card" data-search="bpc-157 tendons ligaments gut inflammation blood vessels">
+      <div class="row"><div><div class="name">BPC-157</div><div class="size">10 mg</div></div><div class="price">$40</div></div>
+      <span class="badge">Tissue Repair</span>
+      <ul><li>Supports tendon and ligament recovery</li><li>Reduces systemic inflammation</li><li>Supports gut lining health</li></ul>
+    </article>
+
+    <article class="card" data-search="tb500 flexibility muscles ligaments blood vessels recovery">
+      <div class="row"><div><div class="name">TB500</div><div class="size">10 mg</div></div><div class="price">$80</div></div>
+      <span class="badge">Recovery Support</span>
+      <ul><li>Speeds injury recovery</li><li>Improves joint flexibility</li><li>Supports muscle and ligament healing</li></ul>
+    </article>
+
+    <article class="card" data-search="ghk-cu collagen hair wrinkles wound skin">
+      <div class="row"><div><div class="name">GHK-CU</div><div class="size">100 mg</div></div><div class="price">$30</div></div>
+      <span class="badge">Skin & Hair</span>
+      <ul><li>Stimulates collagen production</li><li>Supports hair growth</li><li>Reduces fine lines and wrinkles</li></ul>
+    </article>
+
+    <article class="card" data-search="glow collagen hydration elasticity repair bpc tb500 ghk">
+      <div class="row"><div><div class="name">Glow Stack</div><div class="size">70 mg</div></div><div class="price">$100</div></div>
+      <span class="badge">Beauty Stack</span>
+      <ul><li>Deep skin hydration</li><li>Improves elasticity</li><li>Supports cellular repair</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" data-cat="brain">
+  <h2>🧠 Brain & Neurological Support</h2>
+  <div class="grid">
+    <article class="card" data-search="selank anxiety clarity mood bdnf immune">
+      <div class="row"><div><div class="name">Selank</div><div class="size">10 mg</div></div><div class="price">$40</div></div>
+      <span class="badge">Calm Focus</span>
+      <ul><li>Reduces anxiety (non-sedating)</li><li>Sharpens mental clarity</li><li>Supports BDNF signaling</li></ul>
+    </article>
+
+    <article class="card" data-search="semax memory focus neuroprotection stamina motivation">
+      <div class="row"><div><div class="name">Semax</div><div class="size">10 mg</div></div><div class="price">$40</div></div>
+      <span class="badge">Cognitive Performance</span>
+      <ul><li>Improves focus and memory</li><li>Provides neuroprotective support</li><li>Enhances mental stamina</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" data-cat="hormone">
+  <h2>💪 Hormone Therapy</h2>
+  <div class="grid">
+    <article class="card" data-search="cjc-1295 ipamorelin muscle fat sleep recovery growth hormone">
+      <div class="row"><div><div class="name">CJC-1295 no DAC / Ipamorelin</div><div class="size">10 mg</div></div><div class="price">$50</div></div>
+      <span class="badge">GH Secretagogue</span>
+      <ul><li>Supports lean muscle mass</li><li>Promotes fat loss</li><li>Improves deep sleep and recovery</li></ul>
+    </article>
+
+    <article class="card" data-search="tesamorelin visceral fat liver lipids cognition">
+      <div class="row"><div><div class="name">Tesamorelin</div><div class="size">10 mg / 20 mg</div></div><div class="price">$90 / $160</div></div>
+      <span class="badge">Visceral Fat Support</span>
+      <ul><li>Targets visceral fat reduction</li><li>Preserves lean muscle mass</li><li>Supports lipid and cognitive function</li></ul>
+    </article>
+
+    <article class="card" data-search="ipamorelin growth hormone recovery bone density fat loss">
+      <div class="row"><div><div class="name">Ipamorelin</div><div class="size">10 mg</div></div><div class="price">$40</div></div>
+      <span class="badge">Recovery & Growth</span>
+      <ul><li>Stimulates GH release</li><li>Supports recovery and repair</li><li>Enhances body-fat loss</li></ul>
+    </article>
+
+    <article class="card" data-search="testosterone cypionate hcg fertility energy libido">
+      <div class="row"><div><div class="name">Testosterone Cypionate</div><div class="size">20 mL • 250 mg/mL</div></div><div class="price">$100</div></div>
+      <span class="badge">Hormone Support</span>
+      <ul><li>Supports testosterone levels</li><li>May improve energy and libido</li><li>Often paired with HCG support</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" data-cat="immune">
+  <h2>🛡️ Immunity & Detox</h2>
+  <div class="grid">
+    <article class="card" data-search="thymosin alpha-1 immune t-cell inflammation viral bacterial">
+      <div class="row"><div><div class="name">Thymosin Alpha-1</div><div class="size">10 mg</div></div><div class="price">$70</div></div>
+      <span class="badge">Immune Support</span>
+      <ul><li>Supports T-cell function</li><li>Reduces chronic inflammation</li><li>Supports immune resilience</li></ul>
+    </article>
+
+    <article class="card" data-search="glutathione liver detox skin oxidative stress immune">
+      <div class="row"><div><div class="name">Glutathione</div><div class="size">1500 mg</div></div><div class="price">$40</div></div>
+      <span class="badge">Antioxidant</span>
+      <ul><li>Neutralizes free radicals</li><li>Supports liver detoxification</li><li>Supports immune function</li></ul>
+    </article>
+
+    <article class="card" data-search="ll37 antimicrobial biofilm wound healing immune">
+      <div class="row"><div><div class="name">LL37</div><div class="size">5 mg</div></div><div class="price">$50</div></div>
+      <span class="badge">Antimicrobial</span>
+      <ul><li>Broad-spectrum antimicrobial support</li><li>Biofilm disruption</li><li>Supports wound healing</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" data-cat="vitamin">
+  <h2>💉 Vitamin Complexes</h2>
+  <div class="grid">
+    <article class="card" data-search="lipo-c carnitine choline inositol b12 fat metabolism energy liver">
+      <div class="row"><div><div class="name">Lipo-C</div><div class="size">10 mL</div></div><div class="price">$30</div></div>
+      <span class="badge">Fat Metabolism</span>
+      <ul><li>Supports fat metabolism</li><li>Increases energy levels</li><li>Supports liver detoxification</li></ul>
+    </article>
+
+    <article class="card" data-search="vitamin b12 energy red blood cells nerves mood concentration">
+      <div class="row"><div><div class="name">Vitamin B12</div><div class="size">10 mL</div></div><div class="price">$20</div></div>
+      <span class="badge">Energy Support</span>
+      <ul><li>Boosts energy levels</li><li>Supports red blood cell formation</li><li>Supports nerve function</li></ul>
+    </article>
+
+    <article class="card" data-search="super human blend nitric oxide endurance recovery collagen nac carnitine">
+      <div class="row"><div><div class="name">Super Human Blend</div><div class="size">10 mL</div></div><div class="price">$40</div></div>
+      <span class="badge">Performance Blend</span>
+      <ul><li>Supports nitric oxide and blood flow</li><li>Enhances exercise endurance</li><li>Accelerates muscle recovery</li></ul>
+    </article>
+
+    <article class="card" data-search="hair skin nails niacinamide biotin thiamine choline inositol">
+      <div class="row"><div><div class="name">Hair, Skin & Nails Blend</div><div class="size">10 mL</div></div><div class="price">$40</div></div>
+      <span class="badge">Beauty Nutrition</span>
+      <ul><li>Supports healthy skin and hair</li><li>Supports energy metabolism</li><li>Supports cellular communication</li></ul>
+    </article>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Important:</strong> This catalog is for <strong>research reference / inventory presentation</strong> only. It does not constitute medical advice, diagnosis, treatment, or claims of FDA approval.
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Research Peptide Catalog • Last updated July 23, 2026
+  </div>
+</footer>
+
+<script>
+const search = document.getElementById('search');
+const chips = document.querySelectorAll('.chip');
+const sections = document.querySelectorAll('.section');
+
+let current = 'all';
+
+function apply(){
+  const q = search.value.toLowerCase().trim();
+
+  sections.forEach(section=>{
+    const cat = section.dataset.cat;
+    const catOk = current === 'all' || current === cat;
+    let visibleCards = 0;
+
+    section.querySelectorAll('.card').forEach(card=>{
+      const text = card.dataset.search.toLowerCase();
+      const match = !q || text.includes(q);
+      const show = catOk && match;
+      card.style.display = show ? '' : 'none';
+      if(show) visibleCards++;
+    });
+
+    section.style.display = visibleCards ? '' : 'none';
+  });
+}
+
+search.addEventListener('input', apply);
+
+chips.forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    chips.forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    current = chip.dataset.filter;
+    apply();
+  });
+});
+
+apply();
+</script>
+</body>
+</html>
